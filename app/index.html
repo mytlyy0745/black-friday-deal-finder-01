@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriceProof — Real Black Friday Deals, Checked Today</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, every price checked 28 November 2026. Sale price next to usual price, and an honest verdict on whether each one is really a deal.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="PriceProof home">
+      <svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 3h11.5L25 13.5a2.4 2.4 0 0 1 0 3.4l-8.1 8.1a2.4 2.4 0 0 1-3.4 0L3 14.5V3z" fill="#D92D20"/><circle cx="8.5" cy="8.5" r="2.2" fill="#FBF5EA"/><path d="M9.5 14.5l2 2 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="wordmark">Price<span class="wordmark-accent">Proof</span></span>
+    </a>
+    <div class="search-wrap">
+      <label class="visually-hidden" for="search">Search deals</label>
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search products, brands or stores…" autocomplete="off">
+      <button type="button" id="searchClear" class="search-clear" aria-label="Clear search" hidden>✕</button>
+    </div>
+    <p class="header-count" id="headerCount"></p>
+    <nav class="header-nav" aria-label="Sections">
+      <a href="#deals">All deals</a>
+      <a href="#deals" id="navBest">Best deals</a>
+      <a href="#how">How we check</a>
+    </nav>
+  </div>
+</header>
+
+<div class="phone-filter-row wrap">
+  <button type="button" id="filtersBtn" class="filters-btn">Filters</button>
+  <label class="sort-label" for="sortPhone">Sort by</label>
+  <select id="sortPhone" data-sort-select aria-label="Sort by"></select>
+  <span class="phone-count" id="phoneCount" aria-live="polite"></span>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="date-line">Black Friday weekend · Nov 27–30, 2026 <span class="check-stamp">· All prices checked Nov 28, 2026</span></p>
+    <h1>Black Friday deals, <span class="gold-underline">checked today.</span></h1>
+    <p class="subhead">Sale price next to usual price, with an honest verdict on every deal — so you can tell a real bargain from a routine sale.</p>
+    <p class="summary" id="summaryBar"></p>
+  </section>
+
+  <section class="toolbar" aria-label="Find your deal">
+    <div class="filter-group">
+      <span class="filter-label" id="catLabel">Category</span>
+      <div class="chips" data-cat-chips role="group" aria-labelledby="catLabel"></div>
+    </div>
+    <div class="filter-group controls-row">
+      <span class="filter-label" id="storeLabel">Store</span>
+      <div class="store-pills" data-store-pills role="group" aria-labelledby="storeLabel"></div>
+      <span class="filter-label" id="discountLabel">Discount</span>
+      <div class="seg" data-min-seg role="group" aria-labelledby="discountLabel"></div>
+      <label class="steals-toggle"><input type="checkbox" data-steals-toggle><span class="switch" aria-hidden="true"></span> Real steals only</label>
+      <label class="sort-label" for="sortDesktop">Sort by</label>
+      <select id="sortDesktop" data-sort-select aria-label="Sort by"></select>
+    </div>
+  </section>
+
+  <p class="count-line" id="countLine" aria-live="polite"></p>
+  <div class="active-chips" id="activeChips"></div>
+
+  <section class="deals-section" id="deals">
+    <h2>All deals</h2>
+    <p class="section-subhead">Every deal we checked, sale price next to usual price.</p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How we check a deal</h2>
+    <p>Every price on this page was checked on 28 November 2026. We read the sale price at the store itself, or in a deals source that names the store, and we write the check time and the source on every deal card.</p>
+    <p>&ldquo;Usual price&rdquo; is the price the item normally sells for at that store — the list price or comparable value the store itself shows, or the price it sold at before the sale. The discount is worked out from those two prices, so the maths always adds up.</p>
+    <p>Then we give each deal an honest verdict: a new low, a strong deal, a decent deal, a routine sale — or, where the was-price was raised first, an inflated sale. A big percentage off a price that was raised first is not a real deal, and we say so.</p>
+    <p>Prices can change after we check them. Before you buy, the store&rsquo;s own page is the final word.</p>
+    <ol class="how-steps">
+      <li><strong>Find</strong> — we read the price at the store or a deals source that names the store.</li>
+      <li><strong>Compare</strong> — against the usual price and the price we saw before the sale.</li>
+      <li><strong>Verdict</strong> — new low, strong, routine, or not a real deal, with the evidence shown.</li>
+      <li><strong>Stamp</strong> — every card shows when it was checked and where the price was read.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>About this finder</h2>
+    <p>PriceProof is a Black Friday deal finder built for shoppers, not for stores. Every deal on this page was found and price-checked by hand on 28 November 2026 at the store named on its card, or in a deals source that names the store. We show the sale price next to the usual price, work the discount out from those two numbers, and give each deal an honest verdict — new low, strong deal, decent deal, routine sale, or inflated sale — so you can tell a real bargain from a sale that only looks like one. Prices can change after we check them; the store&rsquo;s own page is the final word. PriceProof is not affiliated with, endorsed by, or connected to any store listed here.</p>
+    <p id="checkWindow"></p>
+    <p>If a deal couldn&rsquo;t be verified, we didn&rsquo;t list it.</p>
+    <p>Sources: Best Buy, Target and Walmart pages; The Shortcut Black Friday deals; 9to5Mac Black Friday AirPods deals.</p>
+    <p class="footer-small">Prices checked 28 Nov 2026 · PriceProof · Built for Black Friday &amp; Cyber Monday 2026</p>
+  </div>
+</footer>
+
+<div class="sheet-overlay" id="filterSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Filters">
+    <div class="sheet-header">
+      <h2>Filters</h2>
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="Close filters">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="filter-group">
+        <span class="filter-label">Category</span>
+        <div class="chips" data-cat-chips></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Store</span>
+        <div class="store-pills" data-store-pills></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Discount</span>
+        <div class="seg" data-min-seg></div>
+      </div>
+      <label class="steals-toggle"><input type="checkbox" data-steals-toggle><span class="switch" aria-hidden="true"></span> Real steals only</label>
+    </div>
+    <div class="sheet-footer">
+      <button type="button" class="sheet-clear" id="sheetClear">Clear all</button>
+      <button type="button" class="cta sheet-show" id="sheetShow"><span id="sheetCount">Show 29 deals</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
