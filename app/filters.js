@@ -76,10 +76,14 @@ export function sortDeals(deals, sortKey) {
     case 'best':
     default:
       // Best deals first: verdict rank, then discount %, then $ saving,
-      // then most recently checked.
+      // then lowest sale price, then most recently checked (PM section 6).
       ranked.sort(
         (a, b) =>
-          bestRank(b) - bestRank(a) || pct(b) - pct(a) || save(b) - save(a) || checked(b) - checked(a),
+          bestRank(b) - bestRank(a) ||
+          pct(b) - pct(a) ||
+          save(b) - save(a) ||
+          a.salePrice - b.salePrice ||
+          checked(b) - checked(a),
       );
       break;
   }

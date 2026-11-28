@@ -1,8 +1,6 @@
 // Money, percentage and check-time formatting for PriceProof.
 // Every number shown comes from the deal data; nothing here invents a price.
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
 // Format a USD amount exactly as the store recorded it: whole dollars stay
 // whole ($499), cents stay two decimals ($799.99). Thousands get a comma.
 export function money(amount) {
@@ -66,5 +64,3 @@ export function fmtTimeOnly(isoString) {
   }
   return `${parts.hour}:${parts.minute} ${parts.dayPeriod}`;
 }
-
-export { MONTHS };

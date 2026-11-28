@@ -2,7 +2,7 @@
 // table, active-filter chips and the empty state. All strings come from the
 // deal data or the copy pack; nothing is invented here.
 
-import { money, discountPct, saving, fmtChecked, fmtTimeOnly } from './format.js';
+import { money, discountPct, saving, fmtChecked, fmtCheckedShort } from './format.js';
 import { verdictOf, verdictIcon } from './verdict.js';
 import { groupFor, SORTS } from './filters.js';
 
@@ -31,7 +31,7 @@ const TILE_TINTS = {
 
 function glyphFor(category) {
   const svg = (inner) =>
-    `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+    `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
   switch (category) {
     case 'Audio':
       return svg('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/>');
@@ -91,11 +91,10 @@ export function cardHtml(deal, groups) {
   <div class="tile-wrap">${tileHtml(deal)}${verdictBadge(deal)}${discountBadge(deal)}</div>
   <div class="card-body">
     <h3 class="card-title" title="${escapeHtml(deal.product)}">${escapeHtml(deal.product)}</h3>
-    <p class="store-row"><span class="store-badge">${escapeHtml(deal.store)}</span><span class="cat-label">${escapeHtml(deal.category.toUpperCase())}</span>${isCheapest ? '<span class="lowest-tag">Lowest price</span>' : ''}</p>
+    <p class="store-row"><span class="store-badge">${escapeHtml(deal.store)}</span><span class="cat-label">${escapeHtml(deal.category.toUpperCase())}</span>${isCheapest ? '<span class="lowest-tag">Best price</span>' : ''}</p>
     <p class="price-row"><span class="sale">${money(deal.salePrice)}</span><span class="usual">${money(deal.usualPrice)}</span><span class="save">Save ${money(save)}</span></p>
     <p class="evidence">${verdictIcon(verdictOf(deal).icon)}<span>${escapeHtml(deal.verdictNote)}</span></p>
     <p class="meta">Checked ${fmtChecked(deal.checkedAt)} · ${escapeHtml(deal.source)}</p>
-    ${deal.condition ? `<p class="condition">${escapeHtml(deal.condition)}</p>` : ''}
     ${compareLine(deal, group)}
     <div class="card-actions">
       <a class="cta" href="${escapeHtml(deal.storeUrl)}" target="_blank" rel="noopener" aria-label="View at ${escapeHtml(deal.store)} (opens ${escapeHtml(deal.store)} in a new tab)">View at ${escapeHtml(deal.store)} ↗</a>
@@ -125,7 +124,7 @@ export function compareTableHtml(deal, group) {
         <td class="num">${money(member.usualPrice)}</td>
         <td class="num">−${discountPct(member.usualPrice, member.salePrice)}%</td>
         <td>${escapeHtml(verdictOf(member).label)}</td>
-        <td class="num">${fmtTimeOnly(member.checkedAt)} CST</td>
+        <td class="num">${fmtCheckedShort(member.checkedAt)}</td>
         <td><a href="${escapeHtml(member.storeUrl)}" target="_blank" rel="noopener">View →</a></td>
       </tr>`;
     })
